@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tic Games</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="svg" href="Icon.svg">
+  
+</head>
+<body>
+
+<!-- Start Menu Modal -->
+<div id="startModal" class="modal active">
+  <div class="modal-box">
+    <h2>Choose Your Game</h2>
+
+    <!-- Game Mode Selection -->
+    <div class="option-group">
+      <h3>Play With</h3>
+      <label>
+        <input type="radio" name="mode" value="pvp" checked>
+        Player vs Player
+      </label>
+      <label>
+        <input type="radio" name="mode" value="pvb">
+        Player vs Bot
+      </label>
+    </div>
+
+    <!-- Game Type Selection -->
+    <div class="option-group">
+      <h3>Game Type</h3>
+      <label>
+        <input type="radio" name="game" value="classic" checked>
+        Tic Tac Toe
+      </label>
+      <label>
+        <input type="radio" name="game" value="ultimate">
+        Ultimate Tic Tac Toe
+      </label>
+    </div>
+
+    <button id="startGameBtn">Start Game</button>
+  </div>
+</div>
+
+<!-- Winner Modal -->
+<div id="winnerModal" class="modal">
+  <div class="modal-box">
+    <h2 id="winnerText"></h2>
+    <button onclick="restartGame()">Play Again</button>
+    <button onclick="backToMenu()">Back To Menu</button>
+  </div>
+</div>
+
+<!-- Main Game Area -->
+<div id="gameContainer">
+  <div id="currentPlayerDisplay">Current Player: <span id="currentPlayerSpan">X</span></div>
+  <div id="gameBoard"></div>
+</div>
+
+<!-- Help System -->
+<button id="helpBtn">?</button>
+<div id="helpBox"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
